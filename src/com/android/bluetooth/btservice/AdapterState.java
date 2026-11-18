@@ -382,6 +382,10 @@ final class AdapterState extends StateMachine {
                     mPendingCommandState.setBleTurningOn(false);
                     transitionTo(mBleOnState);
                     notifyAdapterStateChange(BluetoothAdapter.STATE_BLE_ON);
+                    /* The stock tree relies on AdapterService.onLeServiceUp()
+                     * to send USER_TURN_ON, but nothing calls it.  Start the
+                     * BR/EDR core explicitly once BLE is up. */
+                    sendMessage(obtainMessage(USER_TURN_ON));
                     break;
 
                 case SET_SCAN_MODE_TIMEOUT:
